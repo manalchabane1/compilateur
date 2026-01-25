@@ -30,7 +30,7 @@ public class Compiler
 	public static void main(String[] args) {
 		processCommandLine(args);
 		System.out.println("[BUILD SC] ");
-//		buildSc();
+		buildSc();
 //		System.out.println("[BUILD SA] ");
 //		buildSa();
 //		System.out.println("[BUILD TS] ");
@@ -134,7 +134,7 @@ public class Compiler
 			System.err.println(e.getMessage());
 			System.exit(e.getCode());
 		} catch (Exception e) {
-		    e.printStackTrace();
+			e.printStackTrace();
 		}
 		if (verboseLevel > 1) {
 			System.out.println("[PRINT TS]");
@@ -209,12 +209,12 @@ public class Compiler
     }*/
 
 
-    public static String removeSuffix(final String s, final String suffix)
-    {
+	public static String removeSuffix(final String s, final String suffix)
+	{
 		if (s != null && suffix != null && s.endsWith(suffix)){
 			return s.substring(0, s.length() - suffix.length());
 		}
 		return s;
-    }
+	}
 
 }
