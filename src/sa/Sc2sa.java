@@ -224,4 +224,27 @@ public class Sc2sa extends DepthFirstAdapter
         node.getE6().apply(this);
         outANext6E5(node);
     }
+
+    @Override
+    public void caseANombreE6(ANombreE6 node)
+    {
+        int entier = 0;
+        inANombreE6(node);
+        outANombreE6(node);
+        entier = Integer.parseInt(node.getNombre().getText());
+        this.returnValue = new SaExpInt(entier);
+        outANombreE6(node);
+    }
+
+    @Override
+    public void caseAFalseE6(AFalseE6 node)
+    {
+        inAFalseE6(node);
+        node.getFaux().apply(this);
+        this.returnValue = new SaExpFaux();
+        outAFalseE6(node);
+    }
+
+
+
 }
