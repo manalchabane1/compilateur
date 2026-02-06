@@ -25,4 +25,14 @@ public class Sc2sa extends DepthFirstAdapter
     }
 
 
+    //e1 = {next2} e2
+    @Override
+    public void caseANext1E(ANext1E node)
+    {
+        node.getE1().apply(this);
+    }
+
+
+
+
 }
