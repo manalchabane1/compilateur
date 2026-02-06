@@ -24,6 +24,21 @@ public class Sc2sa extends DepthFirstAdapter
 	return this.saRoot;
     }
 
+    public void caseAOuE(AOuE node)
+    {
+        inAOuE(node);
+        // e = {ou} e ou e1
+        SaExp op1 = null;
+        SaExp op2 = null;
+
+        node.getE().apply(this);
+        op1 = (SaExp) this.returnValue;
+        node.getE1().apply(this);
+        op2 = (SaExp) this.returnValue;
+        this.returnValue = new SaExpOr(op1, op2);
+        outAOuE(node);
+    }
+
 
     //e1 = {next2} e2
     @Override
