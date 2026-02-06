@@ -24,6 +24,17 @@ public class Sc2sa extends DepthFirstAdapter
         return this.saRoot;
     }
 
+
+
+    //programme = prog;
+    @Override
+    public void caseAProgramme(AProgramme node)
+    {
+        inAProgramme(node);
+        node.getProg().apply(this);
+        outAProgramme(node);
+    }
+
     public void caseAOuE(AOuE node)
     {
         inAOuE(node);
@@ -62,6 +73,16 @@ public class Sc2sa extends DepthFirstAdapter
         outAEtE1(node);
     }
 
+
+    //e1 = {next2} e2
+    @Override
+    public void caseANext2E1(ANext2E1 node)
+    {
+        inANext2E1(node);
+        node.getE2().apply(this);
+        outANext2E1(node);
+    }
+
     public void caseAEgaliteE2(AEgaliteE2 node)
     {
         inAEgaliteE2(node);
@@ -90,6 +111,17 @@ public class Sc2sa extends DepthFirstAdapter
         op2 = (SaExp) this.returnValue;
         this.returnValue = new SaExpInf(op1, op2);
         outAInferieurE2(node);
+    }
+
+
+
+    //e2 = {next3} e3
+    @Override
+    public void caseANext3E2(ANext3E2 node)
+    {
+        inANext3E2(node);
+        node.getE3().apply(this);
+        outANext3E2(node);
     }
 
     public void caseAAdditionE3(AAdditionE3 node)
@@ -122,6 +154,33 @@ public class Sc2sa extends DepthFirstAdapter
         outASoustractionE3(node);
     }
 
+
+    //e3 = {next4} e4
+    @Override
+    public void caseANext4E3(ANext4E3 node)
+    {
+        inANext4E3(node);
+        node.getE4().apply(this);
+        outANext4E3(node);
+    }
+
+    //e4 = {multiplication} e4 multiplier e5
+    @Override
+    public void caseAMultiplicationE4(AMultiplicationE4 node)
+    {
+        inAMultiplicationE4(node);
+        SaExp op1 = null;
+        SaExp op2 = null;
+        node.getE4().apply(this);
+        op1 = (SaExp) this.returnValue;
+        node.getE5().apply(this);
+        op2 = (SaExp) this.returnValue;
+
+        this.returnValue = new SaExpMult(op1, op2);
+        outAMultiplicationE4(node);
+    }
+
+
     public void caseADivisionE4(ADivisionE4 node)
     {
         inADivisionE4(node);
@@ -143,6 +202,19 @@ public class Sc2sa extends DepthFirstAdapter
         // e4  = {next5} e5
         node.getE5().apply(this);
         outANext5E4(node);
+    }
+
+
+    //e5 = {non} non e5
+    @Override
+    public void caseANonE5(ANonE5 node)
+    {
+        inANonE5(node);
+        SaExp op1 = null;
+        node.getNon().apply(this);
+        op1 = (SaExp) this.returnValue;
+        this.returnValue = new SaExpNot(op1);
+        outANonE5(node);
     }
 
     public void caseANext6E5(ANext6E5 node)
