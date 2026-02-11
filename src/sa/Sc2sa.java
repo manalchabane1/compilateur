@@ -384,8 +384,12 @@ public class Sc2sa extends DepthFirstAdapter
     {
         inABlocinstructionsBi(node);
         // bi = {blocinstructions} bo li bc
-        node.getLi().apply(this);
-        this.returnValue = new SaInstBloc((SaLInst) this.returnValue);
+        SaLInst l = null;
+        if(node.getLi() != null) {
+            node.getLi().apply(this);
+            l = (SaLInst) this.returnValue;
+        }
+        this.returnValue = (l == null) ? null : new SaInstBloc(l);
 
         outABlocinstructionsBi(node);
     }
@@ -416,9 +420,17 @@ public class Sc2sa extends DepthFirstAdapter
         inAWithelseSinonbi(node);
         // sinonbi= {withelse} sinon bi
         node.getBi().apply(this);
-        this.returnValue = new SaInstBloc((SaLInst) this.returnValue);
+        SaInst bloc = (this.returnValue != null) ? new SaInstBloc((SaLInst)this.returnValue) : null;
+        this.returnValue = bloc;
 
         outAWithelseSinonbi(node);
+    }
+
+    public void caseAWithoutelseSinonbi(AWithoutelseSinonbi node)
+    {
+        inAWithoutelseSinonbi(node);
+        this.returnValue = null;
+        outAWithoutelseSinonbi(node);
     }
 
     public void caseADeffonctionAf(ADeffonctionAf node)
@@ -451,6 +463,13 @@ public class Sc2sa extends DepthFirstAdapter
         outAListeexpressionLe(node);
     }
 
+    public void caseAVide1Le(AVide1Le node)
+    {
+        inAVide1Le(node);
+        this.returnValue = null;
+        outAVide1Le(node);
+    }
+
     public void caseAListeLee(AListeLee node)
     {
         inAListeLee(node);
@@ -463,6 +482,13 @@ public class Sc2sa extends DepthFirstAdapter
 
         this.returnValue = new SaLExp(exp, queue);
         outAListeLee(node);
+    }
+
+    public void caseAVide2Lee(AVide2Lee node)
+    {
+        inAVide2Lee(node);
+        this.returnValue = null;
+        outAVide2Lee(node);
     }
 
     public void caseADeclvarDv(ADeclvarDv node)
@@ -519,6 +545,13 @@ public class Sc2sa extends DepthFirstAdapter
         outAListedeclvarLdv(node);
     }
 
+    public void caseAVide3Ldv(AVide3Ldv node)
+    {
+        inAVide3Ldv(node);
+        this.returnValue = null;
+        outAVide3Ldv(node);
+    }
+
     public void caseAListedeclvar2Ldve(AListedeclvar2Ldve node)
     {
         inAListedeclvar2Ldve(node);
@@ -531,6 +564,13 @@ public class Sc2sa extends DepthFirstAdapter
 
         this.returnValue = new SaLDecVar(tete, queue);
         outAListedeclvar2Ldve(node);
+    }
+
+    public void caseAVide4Ldve(AVide4Ldve node)
+    {
+        inAVide4Ldve(node);
+        this.returnValue = null;
+        outAVide4Ldve(node);
     }
 
     public void caseADeclfctDf(ADeclfctDf node)
@@ -573,6 +613,13 @@ public class Sc2sa extends DepthFirstAdapter
 
         this.returnValue = new SaLDecVar(tete, queue);
         outAListedeclvarrLocalldv(node);
+    }
+
+    public void caseAVide3Localldv(AVide3Localldv node)
+    {
+        inAVide3Localldv(node);
+        this.returnValue = null;
+        outAVide3Localldv(node);
     }
 
     public void caseAOpttypeentierOpttype(AOpttypeentierOpttype node)

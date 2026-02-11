@@ -8,3 +8,4 @@ ecrire(faux);
 }
 ecrire(vrai);
 }
+
