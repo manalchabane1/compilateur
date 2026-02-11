@@ -404,6 +404,13 @@ public class Sc2sa extends DepthFirstAdapter
         outAListeLi(node);
     }
 
+    public void caseAVideLi(AVideLi node)
+    {
+        inAVideLi(node);
+        this.returnValue = null;
+        outAVideLi(node);
+    }
+
     public void caseAWithelseSinonbi(AWithelseSinonbi node)
     {
         inAWithelseSinonbi(node);
@@ -584,6 +591,13 @@ public class Sc2sa extends DepthFirstAdapter
         outAOpttypeboolOpttype(node);
     }
 
+    public void caseAVide5Opttype(AVide5Opttype node)
+    {
+        inAVide5Opttype(node);
+        this.returnType = Type.NUL;
+        outAVide5Opttype(node);
+    }
+
     public void caseAListfctLdf(AListfctLdf node)
     {
         inAListfctLdf(node);
@@ -598,6 +612,13 @@ public class Sc2sa extends DepthFirstAdapter
         outAListfctLdf(node);
     }
 
+    public void caseAVide6Ldf(AVide6Ldf node)
+    {
+        inAVide6Ldf(node);
+        this.returnValue = null;
+        outAVide6Ldf(node);
+    }
+
     public void caseAProgProg(AProgProg node)
     {
         inAProgProg(node);
@@ -608,7 +629,11 @@ public class Sc2sa extends DepthFirstAdapter
         node.getLdf().apply(this);
         SaLDecFonc foncs = (SaLDecFonc) this.returnValue;
 
-        this.returnValue = new SaProg(vars, foncs);
+        SaProg prog = new SaProg(vars, foncs);
+
+        this.saRoot = prog;
+        this.returnValue = prog;
+
         outAProgProg(node);
     }
 }

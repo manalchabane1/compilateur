@@ -81,7 +81,87 @@
 	varloc4.l         CORRECT
 	varloc5.l         CORRECT
 Évaluation de Execution de sa :
-0/80 correct (  0.00%)
+49/80 correct ( 61.25%)
+	add1.saout       CORRECT
+	add2.saout       CORRECT
+	and1.saout       CORRECT
+	and2.saout       CORRECT
+	and3.saout       CORRECT
+	and4.saout       CORRECT
+	and5.saout       CORRECT
+	div1.saout       CORRECT
+	div2.saout       CORRECT
+	div3.saout       CORRECT
+	div4.saout       CORRECT
+	ecrire1.saout    CORRECT
+	ecrire2.saout    CORRECT
+	egal1.saout      CORRECT
+	egal2.saout      CORRECT
+	egal3.saout      CORRECT
+	inf1.saout       CORRECT
+	inf2.saout       CORRECT
+	inf3.saout       CORRECT
+	mult1.saout      CORRECT
+	mult2.saout      CORRECT
+	mult3.saout      CORRECT
+	not1.saout       CORRECT
+	not2.saout       CORRECT
+	not3.saout       CORRECT
+	or1.saout        CORRECT
+	or2.saout        CORRECT
+	or3.saout        CORRECT
+	or4.saout        CORRECT
+	or5.saout        CORRECT
+	parenth1.saout   CORRECT
+	parenth2.saout   CORRECT
+	prio34-1.saout   CORRECT
+	prio34-2.saout   CORRECT
+	prio34-3.saout   CORRECT
+	prio34-4.saout   CORRECT
+	prio45-1.saout   CORRECT
+	prio45-2.saout   CORRECT
+	prio45-3.saout   CORRECT
+	prio45-4.saout   CORRECT
+	prio56-1.saout   CORRECT
+	prio56-2.saout   CORRECT
+	prio67-1.saout   CORRECT
+	prio67-2.saout   CORRECT
+	si1.saout        CORRECT
+	si5.saout        CORRECT
+	sub1.saout       CORRECT
+	sub2.saout       CORRECT
+	sub3.saout       CORRECT
+	affect1.saout         INCORRECT
+	affect2.saout         INCORRECT
+	affect3.saout         INCORRECT
+	appel-param1.saout    INCORRECT
+	appel-param2.saout    INCORRECT
+	appel-param3.saout    INCORRECT
+	appel-retour1.saout   INCORRECT
+	appel1.saout          INCORRECT
+	appel2.saout          INCORRECT
+	appel3.saout          INCORRECT
+	fibo.saout            INCORRECT
+	rec1.saout            INCORRECT
+	si2.saout             INCORRECT
+	si3.saout             INCORRECT
+	si4.saout             INCORRECT
+	tab1.saout            INCORRECT
+	tab2.saout            INCORRECT
+	tab3.saout            INCORRECT
+	tab4.saout            INCORRECT
+	tantque1.saout        INCORRECT
+	tantque2.saout        INCORRECT
+	tri.saout             INCORRECT
+	varglob1.saout        INCORRECT
+	varglob2.saout        INCORRECT
+	varglob3.saout        INCORRECT
+	varglob4.saout        INCORRECT
+	varloc1.saout         INCORRECT
+	varloc2.saout         INCORRECT
+	varloc3.saout         INCORRECT
+	varloc4.saout         INCORRECT
+	varloc5.saout         INCORRECT
 Évaluation de Execution du c3a :
 0/80 correct (  0.00%)
 Évaluation de Execution du pre-nasm :
@@ -146,4 +226,220 @@
 	sub3.l       INCORRECT
 	sub4.l       INCORRECT
 	tantque1.l   INCORRECT
+------------------------------EVALUATION ERRORS------------------------------
+ERROR evaluateSa for input affect1.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
 
+ERROR evaluateSa for input affect2.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input affect3.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input appel-param1.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input appel-param2.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input appel-param3.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input appel-retour1.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input appel1.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input appel2.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input appel3.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input fibo.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input rec1.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input si2.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input si3.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input si4.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input tab1.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input tab2.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input tab3.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input tab4.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input tantque1.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input tantque2.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input tri.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input varglob1.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input varglob2.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input varglob3.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input varglob4.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input varloc1.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input varloc2.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input varloc3.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input varloc4.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
+
+ERROR evaluateSa for input varloc5.l : 'syntax error
+saParser.parser.ParserException: [1,1] expecting: '('
+	at saParser.parser.Parser.parse(Parser.java:190)
+	at sa.LoadSa.<init>(LoadSa.java:32)
+	at SaVM.main(SaVM.java:27)
+'
