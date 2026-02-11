@@ -592,13 +592,13 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         {
             node.getPf().apply(this);
         }
-        if(node.getLire() != null)
-        {
-            node.getLire().apply(this);
-        }
         if(node.getPo() != null)
         {
             node.getPo().apply(this);
+        }
+        if(node.getLire() != null)
+        {
+            node.getLire().apply(this);
         }
         outALireE6(node);
     }

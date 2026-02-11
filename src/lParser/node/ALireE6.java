@@ -7,8 +7,8 @@ import lParser.analysis.*;
 @SuppressWarnings("nls")
 public final class ALireE6 extends PE6
 {
-    private TPo _po_;
     private TLire _lire_;
+    private TPo _po_;
     private TPf _pf_;
 
     public ALireE6()
@@ -17,14 +17,14 @@ public final class ALireE6 extends PE6
     }
 
     public ALireE6(
-        @SuppressWarnings("hiding") TPo _po_,
         @SuppressWarnings("hiding") TLire _lire_,
+        @SuppressWarnings("hiding") TPo _po_,
         @SuppressWarnings("hiding") TPf _pf_)
     {
         // Constructor
-        setPo(_po_);
-
         setLire(_lire_);
+
+        setPo(_po_);
 
         setPf(_pf_);
 
@@ -34,8 +34,8 @@ public final class ALireE6 extends PE6
     public Object clone()
     {
         return new ALireE6(
-            cloneNode(this._po_),
             cloneNode(this._lire_),
+            cloneNode(this._po_),
             cloneNode(this._pf_));
     }
 
@@ -43,31 +43,6 @@ public final class ALireE6 extends PE6
     public void apply(Switch sw)
     {
         ((Analysis) sw).caseALireE6(this);
-    }
-
-    public TPo getPo()
-    {
-        return this._po_;
-    }
-
-    public void setPo(TPo node)
-    {
-        if(this._po_ != null)
-        {
-            this._po_.parent(null);
-        }
-
-        if(node != null)
-        {
-            if(node.parent() != null)
-            {
-                node.parent().removeChild(node);
-            }
-
-            node.parent(this);
-        }
-
-        this._po_ = node;
     }
 
     public TLire getLire()
@@ -93,6 +68,31 @@ public final class ALireE6 extends PE6
         }
 
         this._lire_ = node;
+    }
+
+    public TPo getPo()
+    {
+        return this._po_;
+    }
+
+    public void setPo(TPo node)
+    {
+        if(this._po_ != null)
+        {
+            this._po_.parent(null);
+        }
+
+        if(node != null)
+        {
+            if(node.parent() != null)
+            {
+                node.parent().removeChild(node);
+            }
+
+            node.parent(this);
+        }
+
+        this._po_ = node;
     }
 
     public TPf getPf()
@@ -124,8 +124,8 @@ public final class ALireE6 extends PE6
     public String toString()
     {
         return ""
-            + toString(this._po_)
             + toString(this._lire_)
+            + toString(this._po_)
             + toString(this._pf_);
     }
 
@@ -133,15 +133,15 @@ public final class ALireE6 extends PE6
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._po_ == child)
-        {
-            this._po_ = null;
-            return;
-        }
-
         if(this._lire_ == child)
         {
             this._lire_ = null;
+            return;
+        }
+
+        if(this._po_ == child)
+        {
+            this._po_ = null;
             return;
         }
 
@@ -158,15 +158,15 @@ public final class ALireE6 extends PE6
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._po_ == oldChild)
-        {
-            setPo((TPo) newChild);
-            return;
-        }
-
         if(this._lire_ == oldChild)
         {
             setLire((TLire) newChild);
+            return;
+        }
+
+        if(this._po_ == oldChild)
+        {
+            setPo((TPo) newChild);
             return;
         }
 

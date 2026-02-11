@@ -226,6 +226,16 @@ public class Sc2sa extends DepthFirstAdapter
         outANext6E5(node);
     }
 
+   public void caseAParenthesesE6(AParenthesesE6 node)
+    {
+        inAParenthesesE6(node);
+        // e6 = {parentheses} po e pf
+        if(node.getE() != null) {
+            node.getE().apply(this);
+        }
+        outAParenthesesE6(node);
+    }
+
     public void caseAVariableE6(AVariableE6 node)
     {
         // {variable} var
@@ -389,7 +399,7 @@ public class Sc2sa extends DepthFirstAdapter
             node.getLi().apply(this);
             l = (SaLInst) this.returnValue;
         }
-        this.returnValue = (l == null) ? null : new SaInstBloc(l);
+        this.returnValue = new SaInstBloc(l);
 
         outABlocinstructionsBi(node);
     }
@@ -420,8 +430,7 @@ public class Sc2sa extends DepthFirstAdapter
         inAWithelseSinonbi(node);
         // sinonbi= {withelse} sinon bi
         node.getBi().apply(this);
-        SaInst bloc = (this.returnValue != null) ? new SaInstBloc((SaLInst)this.returnValue) : null;
-        this.returnValue = bloc;
+        this.returnValue = new SaInstBloc((SaLInst) this.returnValue);
 
         outAWithelseSinonbi(node);
     }

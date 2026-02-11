@@ -588,13 +588,13 @@ public class DepthFirstAdapter extends AnalysisAdapter
     public void caseALireE6(ALireE6 node)
     {
         inALireE6(node);
-        if(node.getPo() != null)
-        {
-            node.getPo().apply(this);
-        }
         if(node.getLire() != null)
         {
             node.getLire().apply(this);
+        }
+        if(node.getPo() != null)
+        {
+            node.getPo().apply(this);
         }
         if(node.getPf() != null)
         {
