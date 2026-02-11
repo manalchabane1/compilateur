@@ -81,7 +81,7 @@
 	varloc4.l         CORRECT
 	varloc5.l         CORRECT
 Évaluation de Execution de sa :
-75/80 correct ( 93.75%)
+80/80 correct (100.00%)
 	add1.saout            CORRECT
 	add2.saout            CORRECT
 	affect1.saout         CORRECT
@@ -108,6 +108,7 @@
 	egal1.saout           CORRECT
 	egal2.saout           CORRECT
 	egal3.saout           CORRECT
+	fibo.saout            CORRECT
 	inf1.saout            CORRECT
 	inf2.saout            CORRECT
 	inf3.saout            CORRECT
@@ -136,7 +137,11 @@
 	prio56-2.saout        CORRECT
 	prio67-1.saout        CORRECT
 	prio67-2.saout        CORRECT
+	rec1.saout            CORRECT
 	si1.saout             CORRECT
+	si2.saout             CORRECT
+	si3.saout             CORRECT
+	si4.saout             CORRECT
 	si5.saout             CORRECT
 	sub1.saout            CORRECT
 	sub2.saout            CORRECT
@@ -157,11 +162,6 @@
 	varloc3.saout         CORRECT
 	varloc4.saout         CORRECT
 	varloc5.saout         CORRECT
-	fibo.saout   INCORRECT
-	rec1.saout   INCORRECT
-	si2.saout    INCORRECT
-	si3.saout    INCORRECT
-	si4.saout    INCORRECT
 Évaluation de Execution du c3a :
 0/80 correct (  0.00%)
 Évaluation de Execution du pre-nasm :
@@ -227,40 +227,5 @@
 	sub4.l       INCORRECT
 	tantque1.l   INCORRECT
 ------------------------------EVALUATION ERRORS------------------------------
-ERROR evaluateSa for input fibo.l : 'syntax error
-saParser.parser.ParserException: [1,1] expecting: '('
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input rec1.l : 'syntax error
-saParser.parser.ParserException: [1,1] expecting: '('
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input si2.l : 'syntax error
-saParser.parser.ParserException: [1,1] expecting: '('
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input si3.l : 'syntax error
-saParser.parser.ParserException: [1,1] expecting: '('
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input si4.l : 'syntax error
-saParser.parser.ParserException: [1,1] expecting: '('
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
 ERROR evaluateSa for input varloc5.l : 'ATTENTION : la variable locale ou le paramètre var1 masque une variable globale
 '

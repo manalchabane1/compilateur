@@ -430,8 +430,6 @@ public class Sc2sa extends DepthFirstAdapter
         inAWithelseSinonbi(node);
         // sinonbi= {withelse} sinon bi
         node.getBi().apply(this);
-        this.returnValue = new SaInstBloc((SaLInst) this.returnValue);
-
         outAWithelseSinonbi(node);
     }
 
