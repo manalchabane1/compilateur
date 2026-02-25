@@ -106,13 +106,8 @@ public class Sa2ts extends SaDepthFirstVisitor <Void> {
         }
 
         //La fonction va dans la table globale avec sa table locale
-        TsItemFct itemFct = tableGlobale.addFct(
-                identif,
-                node.getTypeRetour(),
-                nbArgs,
-                tablelocale,
-                node
-        );
+        TsItemFct itemFct = tableGlobale.addFct(identif, node.getTypeRetour(), nbArgs, tablelocale, node);
+
         //lien AST -> TS
         node.tsItem = itemFct;
 
