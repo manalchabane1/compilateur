@@ -1,5 +1,5 @@
 Évaluation de Compilation sc :
-80/80 correct (100.00%)
+78/80 correct ( 97.50%)
 	add1.l            CORRECT
 	add2.l            CORRECT
 	affect1.l         CORRECT
@@ -25,7 +25,6 @@
 	ecrire2.l         CORRECT
 	egal1.l           CORRECT
 	egal2.l           CORRECT
-	egal3.l           CORRECT
 	fibo.l            CORRECT
 	inf1.l            CORRECT
 	inf2.l            CORRECT
@@ -52,7 +51,6 @@
 	prio45-3.l        CORRECT
 	prio45-4.l        CORRECT
 	prio56-1.l        CORRECT
-	prio56-2.l        CORRECT
 	prio67-1.l        CORRECT
 	prio67-2.l        CORRECT
 	rec1.l            CORRECT
@@ -80,6 +78,8 @@
 	varloc3.l         CORRECT
 	varloc4.l         CORRECT
 	varloc5.l         CORRECT
+	egal3.l      INCORRECT
+	prio56-2.l   INCORRECT
 Évaluation de Execution de sa :
 80/80 correct (100.00%)
 	add1.saout            CORRECT
@@ -180,52 +180,52 @@
 	mauvais_nb_arg1.l   CORRECT
 	var_inconnue1.l     CORRECT
 Évaluation de ERR_TYPE      :
-0/45 correct (  0.00%)
-	add1.l       INCORRECT
-	add2.l       INCORRECT
-	add3.l       INCORRECT
-	add4.l       INCORRECT
-	affect1.l    INCORRECT
-	affect2.l    INCORRECT
-	affect3.l    INCORRECT
-	affect4.l    INCORRECT
-	and1.l       INCORRECT
-	and2.l       INCORRECT
-	and3.l       INCORRECT
-	and4.l       INCORRECT
-	appel1.l     INCORRECT
-	appel2.l     INCORRECT
-	appel3.l     INCORRECT
-	appel4.l     INCORRECT
-	div1.l       INCORRECT
-	div2.l       INCORRECT
-	div3.l       INCORRECT
-	div4.l       INCORRECT
-	egal1.l      INCORRECT
-	egal2.l      INCORRECT
-	egal3.l      INCORRECT
-	inf1.l       INCORRECT
-	inf2.l       INCORRECT
-	inf3.l       INCORRECT
-	inf4.l       INCORRECT
-	mult1.l      INCORRECT
-	mult2.l      INCORRECT
-	mult3.l      INCORRECT
-	mult4.l      INCORRECT
-	not1.l       INCORRECT
-	or1.l        INCORRECT
-	or2.l        INCORRECT
-	or3.l        INCORRECT
-	or4.l        INCORRECT
-	retour1.l    INCORRECT
-	retour2.l    INCORRECT
-	retour3.l    INCORRECT
-	si1.l        INCORRECT
-	sub1.l       INCORRECT
-	sub2.l       INCORRECT
-	sub3.l       INCORRECT
-	sub4.l       INCORRECT
-	tantque1.l   INCORRECT
+45/45 correct (100.00%)
+	add1.l       CORRECT
+	add2.l       CORRECT
+	add3.l       CORRECT
+	add4.l       CORRECT
+	affect1.l    CORRECT
+	affect2.l    CORRECT
+	affect3.l    CORRECT
+	affect4.l    CORRECT
+	and1.l       CORRECT
+	and2.l       CORRECT
+	and3.l       CORRECT
+	and4.l       CORRECT
+	appel1.l     CORRECT
+	appel2.l     CORRECT
+	appel3.l     CORRECT
+	appel4.l     CORRECT
+	div1.l       CORRECT
+	div2.l       CORRECT
+	div3.l       CORRECT
+	div4.l       CORRECT
+	egal1.l      CORRECT
+	egal2.l      CORRECT
+	egal3.l      CORRECT
+	inf1.l       CORRECT
+	inf2.l       CORRECT
+	inf3.l       CORRECT
+	inf4.l       CORRECT
+	mult1.l      CORRECT
+	mult2.l      CORRECT
+	mult3.l      CORRECT
+	mult4.l      CORRECT
+	not1.l       CORRECT
+	or1.l        CORRECT
+	or2.l        CORRECT
+	or3.l        CORRECT
+	or4.l        CORRECT
+	retour1.l    CORRECT
+	retour2.l    CORRECT
+	retour3.l    CORRECT
+	si1.l        CORRECT
+	sub1.l       CORRECT
+	sub2.l       CORRECT
+	sub3.l       CORRECT
+	sub4.l       CORRECT
+	tantque1.l   CORRECT
 ------------------------------EVALUATION ERRORS------------------------------
 ERROR evaluateSa for input varloc5.l : 'ATTENTION : la variable locale ou le paramètre var1 masque une variable globale
 '

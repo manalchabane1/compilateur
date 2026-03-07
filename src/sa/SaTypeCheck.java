@@ -68,10 +68,10 @@ public class SaTypeCheck extends SaDepthFirstVisitor <Void>{
 	public Void visit(SaExpDiv node) throws Exception {
 		defaultIn(node);
 		node.getOp1().accept(this);
+		node.getOp2().accept(this);
 		if(!Type.checkCompatibility(node.getOp1().getType(), Type.ENTIER) ||
 				!Type.checkCompatibility(node.getOp2().getType(),Type.ENTIER))
 			throw new ErrorException(Error.TYPE, "exp division");
-		node.getOp2().accept(this);
 		defaultOut(node);
 		return null;
 	}
@@ -81,10 +81,10 @@ public class SaTypeCheck extends SaDepthFirstVisitor <Void>{
 	{
 		defaultIn(node);
 		node.getOp1().accept(this);
+		node.getOp2().accept(this);
 		if(!Type.checkCompatibility(node.getOp1().getType(), Type.ENTIER) ||
 				!Type.checkCompatibility(node.getOp2().getType(),Type.ENTIER))
 			throw new ErrorException(Error.TYPE, "exp égalité");
-		node.getOp2().accept(this);
 		defaultOut(node);
 		return null;
 	}
@@ -136,7 +136,7 @@ public class SaTypeCheck extends SaDepthFirstVisitor <Void>{
 		node.getOp1().accept(this);
 		defaultOut(node);
 		if(!Type.checkCompatibility(node.getOp1().getType(), Type.BOOL))
-			throw new ErrorException(Error.TYPE, "exp OR");
+			throw new ErrorException(Error.TYPE, "exp NOT");
 		return null;
 	}
 
@@ -182,10 +182,22 @@ public class SaTypeCheck extends SaDepthFirstVisitor <Void>{
 		return null;
 	}
 
+	//Retour ne voulais pas marcher sans celle la pour que les "retour" dans son corps sachent quel type de retour vérifier.
+	public Void visit(SaDecFonc node) throws Exception
+	{
+		defaultIn(node);
+		fonctionCourante = node.tsItem;
+
+		if(node.getParametres() != null) node.getParametres().accept(this);
+		if(node.getVariable() != null) node.getVariable().accept(this);
+		if(node.getCorps() != null) node.getCorps().accept(this);
+
+		defaultOut(node);
+		return null;
+	}
 
 	// INST -> ret EXP
-	public Void visit(SaInstRetour node) throws Exception
-	{
+	public Void visit(SaInstRetour node) throws Exception {
 		defaultIn(node);
 		node.getVal().accept(this);
 		if(!Type.checkCompatibility(node.getVal().getType(), fonctionCourante.getTypeRetour()))
@@ -198,6 +210,24 @@ public class SaTypeCheck extends SaDepthFirstVisitor <Void>{
 	{
 		defaultIn(node);
 		if(node.getArguments() != null) node.getArguments().accept(this);
+
+		SaLExp lArgs;
+		SaLDecVar lParam;
+
+		SaDecFonc decFonc = node.tsItem.saDecFonc;
+		SaLDecVar param = decFonc.getParametres();
+
+		for (lArgs = node.getArguments(), lParam = param;
+			 lArgs != null && lParam != null;
+			 lArgs = lArgs.getQueue(), lParam = lParam.getQueue())
+		{
+			if(!Type.checkCompatibility(lArgs.getTete().getType(), lParam.getTete().getType()))
+				throw new ErrorException(Error.TYPE, "Appel fonction");
+		}
+
+		if(lArgs != null || lParam != null){
+			throw new ErrorException(Error.TYPE, "Appel fonction");
+		}
 
 		defaultOut(node);
 		return null;
