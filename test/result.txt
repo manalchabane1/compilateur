@@ -1,5 +1,5 @@
 Évaluation de Compilation sc :
-78/80 correct ( 97.50%)
+80/80 correct (100.00%)
 	add1.l            CORRECT
 	add2.l            CORRECT
 	affect1.l         CORRECT
@@ -25,6 +25,7 @@
 	ecrire2.l         CORRECT
 	egal1.l           CORRECT
 	egal2.l           CORRECT
+	egal3.l           CORRECT
 	fibo.l            CORRECT
 	inf1.l            CORRECT
 	inf2.l            CORRECT
@@ -51,6 +52,7 @@
 	prio45-3.l        CORRECT
 	prio45-4.l        CORRECT
 	prio56-1.l        CORRECT
+	prio56-2.l        CORRECT
 	prio67-1.l        CORRECT
 	prio67-2.l        CORRECT
 	rec1.l            CORRECT
@@ -78,8 +80,6 @@
 	varloc3.l         CORRECT
 	varloc4.l         CORRECT
 	varloc5.l         CORRECT
-	egal3.l      INCORRECT
-	prio56-2.l   INCORRECT
 Évaluation de Execution de sa :
 80/80 correct (100.00%)
 	add1.saout            CORRECT
