@@ -43,4 +43,43 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
 	defaultOut(node);
 	return result;
     }
+
+    // EXP -> sub EXP EXP
+    public C3aOperand visit(SaExpSub node) throws Exception
+    {
+        defaultIn(node);
+        C3aOperand op1 = node.getOp1().accept(this);
+        C3aOperand op2 = node.getOp2().accept(this);
+        C3aOperand result = c3a.newTemp();
+
+        c3a.ajouteInst(new C3aInstSub(op1, op2, result, ""));
+        defaultOut(node);
+        return null;
+    }
+
+    // EXP -> mult EXP EXP
+    public C3aOperand visit(SaExpMult node) throws Exception
+    {
+        defaultIn(node);
+        C3aOperand op1 = node.getOp1().accept(this);
+        C3aOperand op2 = node.getOp2().accept(this);
+        C3aOperand result = c3a.newTemp();
+
+        c3a.ajouteInst(new C3aInstMult(op1, op2, result, ""));
+        defaultOut(node);
+        return null;
+    }
+
+    // EXP -> div EXP EXP
+    public C3aOperand visit(SaExpDiv node) throws Exception
+    {
+        defaultIn(node);
+        C3aOperand op1 = node.getOp1().accept(this);
+        C3aOperand op2 = node.getOp2().accept(this);
+        C3aOperand result = c3a.newTemp();
+
+        c3a.ajouteInst(new C3aInstDiv(op1, op2, result, ""));
+        defaultOut(node);
+        return null;
+    }
 }
