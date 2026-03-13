@@ -82,4 +82,72 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
         defaultOut(node);
         return null;
     }
+
+
+
+
+    // EXP -> and EXP EXP
+    public C3aOperand visit(SaExpAnd node) throws Exception
+    {
+        defaultIn(node);
+        C3aLabel faux = c3a.newAutoLabel();
+        C3aLabel suite = c3a.newAutoLabel();
+        C3aOperand result = c3a.newTemp();
+
+        C3aOperand op1 = node.getOp1().accept(this);
+        c3a.ajouteInst(new C3aInstJumpIfEqual(op1, c3a.False, faux, ""));
+
+        C3aOperand op2 = node.getOp2().accept(this);
+        c3a.ajouteInst(new C3aInstJumpIfEqual(op2, c3a.False, faux, ""));
+
+        c3a.ajouteInst(new C3aInstAffect(result, new C3aConstant(1), ""));
+        c3a.ajouteInst(new C3aInstJump(suite, ""));
+        c3a.addLabelToNextInst(faux);
+        c3a.ajouteInst(new C3aInstAffect(result, new C3aConstant(0), ""));
+        c3a.addLabelToNextInst(suite);
+
+        defaultOut(node);
+        return result;
+    }
+
+
+    // EXP -> or EXP EXP
+    public C3aOperand visit(SaExpOr node) throws Exception
+    {
+        defaultIn(node);
+        C3aLabel vrai = c3a.newAutoLabel();
+        C3aLabel suite = c3a.newAutoLabel();
+        C3aOperand result = c3a.newTemp();
+
+        C3aOperand op1 = node.getOp1().accept(this);
+        c3a.ajouteInst(new C3aInstJumpIfEqual(op1, c3a.True, vrai, ""));
+
+        C3aOperand op2 = node.getOp2().accept(this);
+        c3a.ajouteInst(new C3aInstJumpIfEqual(op2, c3a.True, vrai, ""));
+
+        c3a.ajouteInst(new C3aInstAffect(result, new C3aConstant(0), ""));
+
+        c3a.ajouteInst(new C3aInstJump(suite, ""));
+
+        c3a.addLabelToNextInst(vrai);
+        c3a.ajouteInst(new C3aInstAffect(result, new C3aConstant(1), ""));
+        c3a.addLabelToNextInst(suite);
+        defaultOut(node);
+        return result;
+    }
+
+    // EXP -> not EXP
+    public C3aOperand visit(SaExpNot node) throws Exception
+    {
+        defaultIn(node);
+        C3aLabel suite = c3a.newAutoLabel();
+        C3aOperand result = c3a.newTemp();
+        C3aOperand op = node.getOp1().accept(this);
+        c3a.ajouteInst(new C3aInstAffect(result, new C3aConstant(1), ""));
+        c3a.ajouteInst(new C3aInstJumpIfEqual(op, c3a.False, suite, ""));
+        c3a.ajouteInst(new C3aInstAffect(result, new C3aConstant(0), ""));
+        c3a.addLabelToNextInst(suite);
+        defaultOut(node);
+        return null;
+    }
 }

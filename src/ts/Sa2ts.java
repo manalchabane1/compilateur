@@ -33,7 +33,6 @@ public class Sa2ts extends SaDepthFirstVisitor <Void> {
 	//	System.out.println("</" + node.getClass().getSimpleName() + ">");
     }
 
-
     // DEC -> var id
     public Void visit(SaDecVar node) throws Exception
     {
