@@ -54,7 +54,7 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
 
         c3a.ajouteInst(new C3aInstSub(op1, op2, result, ""));
         defaultOut(node);
-        return null;
+        return result;
     }
 
     // EXP -> mult EXP EXP
@@ -67,7 +67,7 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
 
         c3a.ajouteInst(new C3aInstMult(op1, op2, result, ""));
         defaultOut(node);
-        return null;
+        return result;
     }
 
     // EXP -> div EXP EXP
@@ -80,11 +80,47 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
 
         c3a.ajouteInst(new C3aInstDiv(op1, op2, result, ""));
         defaultOut(node);
-        return null;
+        return result;
     }
 
+    // EXP -> inf EXP EXP
+    public C3aOperand visit(SaExpInf node) throws Exception
+    {
+        defaultIn(node);
+        C3aLabel suite = c3a.newAutoLabel();
+        C3aOperand result = c3a.newTemp();
 
+        C3aOperand op1 = node.getOp1().accept(this);
+        C3aOperand op2 = node.getOp2().accept(this);
 
+        c3a.ajouteInst(new C3aInstAffect(new C3aConstant(1), result, ""));
+        c3a.ajouteInst(new C3aInstJumpIfLess(op1, op2, suite, ""));
+        c3a.ajouteInst(new C3aInstAffect(new C3aConstant(0), result, ""));
+
+        c3a.addLabelToNextInst(suite);
+
+        defaultOut(node);
+        return result;
+    }
+
+    // EXP -> eq EXP EXP
+    public C3aOperand visit(SaExpEqual node) throws Exception
+    {
+        defaultIn(node);
+        C3aLabel suite = c3a.newAutoLabel();
+        C3aOperand result = c3a.newTemp();
+
+        C3aOperand op1 = node.getOp1().accept(this);
+        C3aOperand op2 = node.getOp2().accept(this);
+
+        c3a.ajouteInst(new C3aInstAffect(new C3aConstant(1), result, ""));
+        c3a.ajouteInst(new C3aInstJumpIfEqual(op1, op2, suite, ""));
+        c3a.ajouteInst(new C3aInstAffect(new C3aConstant(0), result, ""));
+
+        c3a.addLabelToNextInst(suite);
+        defaultOut(node);
+        return result;
+    }
 
     // EXP -> and EXP EXP
     public C3aOperand visit(SaExpAnd node) throws Exception
@@ -150,4 +186,5 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
         defaultOut(node);
         return null;
     }
+
 }
