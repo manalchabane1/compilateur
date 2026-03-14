@@ -148,6 +148,7 @@ public class SaDepthFirstVisitor <T> implements SaVisitor <T>{
 	defaultOut(node);
 	return null;
     }
+
     public T visit(SaLInst node) throws Exception
     {
 	defaultIn(node);
