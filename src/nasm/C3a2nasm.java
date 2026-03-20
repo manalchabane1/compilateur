@@ -92,20 +92,20 @@ public class C3a2nasm implements C3aVisitor <NasmOperand> {
 
     public NasmOperand visit(C3aInstJumpIfEqual inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        NasmOperand adr = inst.op1.accept(this);
+        NasmOperand adr = inst.result.accept(this);
         nasm.ajouteInst(new NasmJe(label, adr, ""));
         return null;
     }
 
     public NasmOperand visit(C3aInstJumpIfNotEqual inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        NasmOperand adr = inst.op1.accept(this);
+        NasmOperand adr = inst.result.accept(this);
         nasm.ajouteInst(new NasmJne(label, adr, ""));
         return null;}
 
     public NasmOperand visit(C3aInstJump inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        NasmOperand adr = inst.accept(this);
+        NasmOperand adr = inst.result.accept(this);
         nasm.ajouteInst(new NasmJmp(label, adr, ""));
         return null;
     }
@@ -125,7 +125,6 @@ public class C3a2nasm implements C3aVisitor <NasmOperand> {
         return new NasmConstant(oper.val);
     }
     public NasmOperand visit(C3aBooleanConstant oper) {return null;}
-
     public NasmOperand visit(C3aLabel oper){
         return new NasmLabel("l" + oper.number);
     }
