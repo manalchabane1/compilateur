@@ -43,29 +43,64 @@ public class C3a2nasm implements C3aVisitor <NasmOperand> {
         nasm.ajouteInst(new NasmAdd(null, dest, oper2, ""));
         return null;
     }
+
+    public NasmOperand visit(C3aInstSub inst){return null;}
+
+    public NasmOperand visit(C3aInstMult inst){
+        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
+        NasmOperand oper1 = inst.op1.accept(this);
+        NasmOperand oper2 = inst.op2.accept(this);
+        NasmOperand dest = inst.result.accept(this);
+        nasm.ajouteInst(new NasmMov(label, dest, oper1, ""));
+        nasm.ajouteInst(new NasmMul(null, dest, oper2, ""));
+        return null;}
+
+    public NasmOperand visit(C3aInstDiv inst){return null;}
+
     public NasmOperand visit(C3aInstCall inst){return null;}
     public NasmOperand visit(C3aInstFBegin inst){return null;}
     public NasmOperand visit(C3aInst inst){return null;}
     public NasmOperand visit(C3aInstJumpIfLess inst){return null;}
-    public NasmOperand visit(C3aInstMult inst){return null;}
-    public NasmOperand visit(C3aInstRead inst){return null;}
-    public NasmOperand visit(C3aInstSub inst){return null;}
+
+    public NasmOperand visit(C3aInstRead inst){
+        nasm.ajouteInst(new NasmMov(getLabelFromC3aInst(inst), nasm.newEaxRegister(), new NasmLabel("sinnput"), ""));
+        nasm.ajouteInst(new NasmCall(null, new NasmLabel("readline"), ""));
+        nasm.ajouteInst(new NasmCall(null, new NasmLabel("atoi"), ""));
+        nasm.ajouteInst(new NasmMov(null, inst.result.accept(this), nasm.newEaxRegister(), ""));
+        return null;}
+
     public NasmOperand visit(C3aInstAffect inst){return null;}
-    public NasmOperand visit(C3aInstDiv inst){return null;}
     public NasmOperand visit(C3aInstFEnd inst){return null;}
     public NasmOperand visit(C3aInstJumpIfEqual inst){return null;}
     public NasmOperand visit(C3aInstJumpIfNotEqual inst){return null;}
     public NasmOperand visit(C3aInstJump inst){return null;}
     public NasmOperand visit(C3aInstParam inst){return null;}
     public NasmOperand visit(C3aInstReturn inst){return null;}
-    public NasmOperand visit(C3aInstWrite inst){return null;}
+
+    public NasmOperand visit(C3aInstWrite inst){
+        NasmOperand oper1 = inst.op1.accept(this);
+        nasm.ajouteInst(new NasmMov(getLabelFromC3aInst(inst), nasm.newEaxRegister(), oper1, ""));
+        nasm.ajouteInst(new NasmCall(null, new NasmLabel("iprintLF"), ""));
+        return null;}
+
     public NasmOperand visit(C3aInstStop inst){return null;}
 
-    public NasmOperand visit(C3aConstant oper){return null;}
-    public NasmOperand visit(C3aBooleanConstant oper){return null;}
-    public NasmOperand visit(C3aLabel oper){return null;}
-    public NasmOperand visit(C3aTemp oper){return null;}
-    public NasmOperand visit(C3aVar oper){return null;}
+    public NasmOperand visit(C3aConstant oper){
+        return new NasmConstant(oper.val);
+    }
+    public NasmOperand visit(C3aBooleanConstant oper) {return null;}
+
+    public NasmOperand visit(C3aLabel oper){
+        return new NasmLabel("l" + oper.number);
+    }
+
+    public NasmOperand visit(C3aTemp oper){
+        return new NasmRegister(oper.num);
+    }
+
+    public NasmOperand visit(C3aVar oper){
+        return null;
+    }
     public NasmOperand visit(C3aFunction oper){return null;}
     
 }
