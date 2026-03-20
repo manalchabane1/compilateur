@@ -69,16 +69,28 @@ public class C3a2nasm implements C3aVisitor <NasmOperand> {
         NasmOperand oper1 = inst.op1.accept(this);
         NasmOperand oper2 = inst.op2.accept(this);
         NasmOperand dest = inst.result.accept(this);
-        nasm.ajouteInst(new NasmMov(getLabelFromC3aInst(inst), nasm.newEaxRegister(), oper1, ""));
+        nasm.ajouteInst(new NasmMov(label, nasm.newEaxRegister(), oper1, ""));
         nasm.ajouteInst(new NasmDiv(null, oper2, ""));
-        nasm.ajouteInst(new NasmMov(getLabelFromC3aInst(inst), dest, nasm.newEaxRegister(), ""));
+        nasm.ajouteInst(new NasmMov(label, dest, nasm.newEaxRegister(), ""));
         return null;
     }
 
-    public NasmOperand visit(C3aInstCall inst){return null;}
+    public NasmOperand visit(C3aInstCall inst){
+        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
+        NasmOperand fct = inst.result.accept(this);
+        nasm.ajouteInst(new NasmSub(null, esp,new NasmConstant(4),""));
+        nasm.ajouteInst(new NasmCall(label, fct, ""));
+        return null;
+    }
     public NasmOperand visit(C3aInstFBegin inst){return null;}
     public NasmOperand visit(C3aInst inst){return null;}
-    public NasmOperand visit(C3aInstJumpIfLess inst){return null;}
+
+    public NasmOperand visit(C3aInstJumpIfLess inst){
+        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
+        NasmOperand adr = inst.result.accept(this);
+        nasm.ajouteInst(new NasmJl(label, adr, ""));
+        return null;
+    }
 
     public NasmOperand visit(C3aInstRead inst){
         nasm.ajouteInst(new NasmMov(getLabelFromC3aInst(inst), nasm.newEaxRegister(), new NasmLabel("sinnput"), ""));
@@ -101,7 +113,8 @@ public class C3a2nasm implements C3aVisitor <NasmOperand> {
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
         NasmOperand adr = inst.result.accept(this);
         nasm.ajouteInst(new NasmJne(label, adr, ""));
-        return null;}
+        return null;
+    }
 
     public NasmOperand visit(C3aInstJump inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
