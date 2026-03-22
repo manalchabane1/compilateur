@@ -77,14 +77,20 @@ public class C3a2nasm implements C3aVisitor <NasmOperand> {
 
     public NasmOperand visit(C3aInstCall inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        NasmOperand fct = inst.result.accept(this);
+        NasmOperand fct = inst.op1.accept(this);
+        NasmOperand dest = inst.result.accept(this);
         nasm.ajouteInst(new NasmSub(null, esp,new NasmConstant(4),""));
         nasm.ajouteInst(new NasmCall(label, fct, ""));
+
+        nasm.ajouteInst(new NasmPop(null, dest, ""));
+        nasm.ajouteInst(new NasmAdd(null, esp, new NasmConstant(4), ""));
         return null;
     }
 
     public NasmOperand visit(C3aInstFBegin inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
+        TsItemFct item = tableGlobale.getFct(inst.label.toString());
+
         nasm.ajouteInst(new NasmPush(label, ebp, ""));
         nasm.ajouteInst(new NasmMov(null, ebp, esp, ""));
         int taille = currentFct.getTable().getAdrVarCourante();
@@ -110,8 +116,13 @@ public class C3a2nasm implements C3aVisitor <NasmOperand> {
         nasm.ajouteInst(new NasmMov(null, inst.result.accept(this), nasm.newEaxRegister(), ""));
         return null;}
 
-    public NasmOperand visit(C3aInstAffect inst){return null;}
-
+    public NasmOperand visit(C3aInstAffect inst){
+        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
+        NasmOperand oper1 = inst.op1.accept(this);
+        NasmOperand dest = inst.result.accept(this);
+        nasm.ajouteInst(new NasmMov(label, dest, oper1, ""));
+        return null;
+    }
 
     public NasmOperand visit(C3aInstFEnd inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
@@ -145,7 +156,11 @@ public class C3a2nasm implements C3aVisitor <NasmOperand> {
         return null;
     }
 
-    public NasmOperand visit(C3aInstReturn inst){return null;}
+    public NasmOperand visit(C3aInstReturn inst){
+        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
+        NasmOperand oper1 = inst.op1.accept(this);
+       //  nasm.ajouteInst(new NasmMov(label, new NasmAddress(ebp, 8), oper1, ""));
+        return null;}
 
     public NasmOperand visit(C3aInstWrite inst){
         NasmOperand oper1 = inst.op1.accept(this);
@@ -158,7 +173,11 @@ public class C3a2nasm implements C3aVisitor <NasmOperand> {
     public NasmOperand visit(C3aConstant oper){
         return new NasmConstant(oper.val);
     }
-    public NasmOperand visit(C3aBooleanConstant oper) {return null;}
+
+    public NasmOperand visit(C3aBooleanConstant oper) {
+        return new NasmConstant(oper.val ? 1 : 0);
+    }
+
     public NasmOperand visit(C3aLabel oper){
         return new NasmLabel("l" + oper.number);
     }
