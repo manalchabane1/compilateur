@@ -17,6 +17,80 @@ public class Fg implements NasmVisitor <Void> {
 	this.node2Inst = new HashMap< Node, NasmInst>();
 	this.label2Inst = new HashMap< String, NasmInst>();
 	this.graph = new Graph();
+
+    // Création des sommets du graphe
+        for(NasmInst inst : nasm.sectionText) {
+            Node node = graph.newNode();
+            inst2Node.put(inst, node);
+            node2Inst.put(node, inst);
+
+            // si une instruction est étiquitée, on indique avec label2inst
+            if (inst.label != null) {
+                label2Inst.put(inst.label.toString(), inst);
+            }
+        }
+
+        // Création des arcs du graphe
+        for(int i = 0; i < nasm.sectionText.size(); i++) {
+            NasmInst inst = nasm.sectionText.get(i);
+            Node from = inst2Node.get(inst);
+
+            if(inst instanceof NasmJmp) {
+                // on fais juste un arc entre l'instruction et le goto
+                NasmJmp jmp = (NasmJmp) inst;
+                NasmInst to = label2Inst.get(jmp.address.toString());
+                graph.addEdge(from, inst2Node.get(to));
+            }
+            else if(inst instanceof NasmJe) {
+                Node to = inst2Node.get(nasm.sectionText.get(i+1));
+                graph.addEdge(from, to);
+                NasmJe je = (NasmJe) inst;
+                NasmInst too = label2Inst.get(je.address.toString());
+                graph.addEdge(from, inst2Node.get(too));
+            }
+            else if(inst instanceof NasmJg) {
+                Node to = inst2Node.get(nasm.sectionText.get(i+1));
+                graph.addEdge(from, to);
+                NasmJg jg = (NasmJg) inst;
+                NasmInst too = label2Inst.get(jg.address.toString());
+                graph.addEdge(from, inst2Node.get(too));
+            }
+            else if(inst instanceof  NasmJl) {
+                Node to = inst2Node.get(nasm.sectionText.get(i+1));
+                graph.addEdge(from, to);
+                NasmJl jl = (NasmJl) inst;
+                NasmInst too = label2Inst.get(jl.address.toString());
+                graph.addEdge(from, inst2Node.get(too));
+            }
+            else if(inst instanceof  NasmJge) {
+                Node to = inst2Node.get(nasm.sectionText.get(i+1));
+                graph.addEdge(from, to);
+                NasmJge jge = (NasmJge) inst;
+                NasmInst too = label2Inst.get(jge.address.toString());
+                graph.addEdge(from, inst2Node.get(too));
+            }
+            else if(inst instanceof NasmJle) {
+                Node to = inst2Node.get(nasm.sectionText.get(i+1));
+                graph.addEdge(from, to);
+                NasmJle jle = (NasmJle) inst;
+                NasmInst too = label2Inst.get(jle.address.toString());
+                graph.addEdge(from, inst2Node.get(too));
+            }
+            else if(inst instanceof NasmJne) {
+                Node to = inst2Node.get(nasm.sectionText.get(i+1));
+                graph.addEdge(from, to);
+                NasmJne jne = (NasmJne) inst;
+                NasmInst too = label2Inst.get(jne.address.toString());
+                graph.addEdge(from, inst2Node.get(too));
+            }
+            else if(inst instanceof NasmRet) {
+                // rien
+            } else {
+                Node to = inst2Node.get(nasm.sectionText.get(i+1));
+                graph.addEdge(from, to);
+            }
+
+        }
     }
 
     public void affiche(String baseFileName){
