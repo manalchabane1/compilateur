@@ -21,6 +21,35 @@ public class FgSolution{
 	this.def = new HashMap< NasmInst, IntSet>();
 	this.in =  new HashMap< NasmInst, IntSet>();
 	this.out = new HashMap< NasmInst, IntSet>();
+
+	// def and use
+		for(NasmInst inst : nasm.sectionText) {
+			IntSet defSet = new IntSet(nasm.getTempCounter());
+			IntSet useSet = new IntSet(nasm.getTempCounter());
+
+			// le cas d'utilisation pour la source
+			if(inst.source instanceof NasmRegister && ((NasmRegister) inst.source).isGeneralRegister() && inst.srcUse) {
+				useSet.add(((NasmRegister) inst.source).val);
+			}
+
+			// le cas de définition pour la source
+			if(inst.source instanceof NasmRegister && ((NasmRegister) inst.source).isGeneralRegister() && inst.srcDef) {
+				defSet.add(((NasmRegister) inst.source).val);
+			}
+
+			// le cas d'utilisation pour la dest
+			if(inst.destination instanceof NasmRegister && ((NasmRegister) inst.destination).isGeneralRegister() && inst.destUse) {
+				useSet.add(((NasmRegister) inst.source).val);
+			}
+
+			// le cas de définition pour la dest
+			if(inst.destination instanceof NasmRegister && ((NasmRegister) inst.destination).isGeneralRegister() && inst.destDef) {
+				defSet.add(((NasmRegister) inst.destination).val);
+			}
+
+			def.put(inst, defSet);
+			use.put(inst, useSet);
+		}
     }
     
     public void affiche(String baseFileName){
