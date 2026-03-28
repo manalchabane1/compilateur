@@ -39,12 +39,31 @@ public class FgSolution{
 
 			// le cas d'utilisation pour la dest
 			if(inst.destination instanceof NasmRegister && ((NasmRegister) inst.destination).isGeneralRegister() && inst.destUse) {
-				useSet.add(((NasmRegister) inst.source).val);
+				useSet.add(((NasmRegister) inst.destination).val);
 			}
 
 			// le cas de définition pour la dest
 			if(inst.destination instanceof NasmRegister && ((NasmRegister) inst.destination).isGeneralRegister() && inst.destDef) {
 				defSet.add(((NasmRegister) inst.destination).val);
+			}
+
+			// le cas ou la source est une adresse [r1 + r2]
+			// tous les registres généraux de l'adresse seront utilisées
+			if(inst.source instanceof  NasmAddress) {
+				for(NasmRegister register : ((NasmAddress) inst.source).val.getRegisters()) {
+					if(register.isGeneralRegister()) {
+						useSet.add(register.val);
+					}
+				}
+			}
+
+			// le cas ou la destination est une adresse [r1 + r2]
+			if(inst.destination instanceof  NasmAddress) {
+				for(NasmRegister register : ((NasmAddress) inst.destination).val.getRegisters()) {
+					if(register.isGeneralRegister()) {
+						useSet.add(register.val);
+					}
+				}
 			}
 
 			def.put(inst, defSet);
