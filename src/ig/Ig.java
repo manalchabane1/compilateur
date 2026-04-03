@@ -73,8 +73,35 @@ public class Ig {
 		return colour;
 	}
 
+	public Void allocateRegisters (){
+		int [] preColoured = getPrecoloredTemporaries();
 
+		// 4 registres possibles eax ebx...
+		int k = 4;
 
+		ColorGraph cg = new ColorGraph(graph, k, preColoured);
+		cg.color();
+
+		for (NasmInst inst : nasm.sectionText){
+			if (inst.source instanceof NasmRegister){
+				NasmRegister r = (NasmRegister) inst.source;
+				if (r.color == Nasm.REG_UNK){
+					if (cg.color[r.val] != Nasm.REG_UNK){
+						r.colorRegister(cg.color[r.val]);
+					}
+				}
+			}
+			if (inst.destination instanceof NasmRegister){
+				NasmRegister r = (NasmRegister) inst.destination;
+				if (r.color == Nasm.REG_UNK){
+					if (cg.color[r.val] != Nasm.REG_UNK) {
+						r.colorRegister(cg.color[r.val]);
+					}
+				}
+			}
+		}
+		return null;
+	}
 
 	public void affiche(String baseFileName){
 	String fileName;
