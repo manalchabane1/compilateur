@@ -25,6 +25,29 @@ public class Ig {
     }
     
     public void build(){
+		// création des sommets de graphe d'inteference
+		for(int i = 0; i< regNb; i++) {
+			int2Node[i] = graph.newNode();
+		}
+		// parcourir les instrcutions
+		for(NasmInst inst : nasm.sectionText) {
+			// récupere chaque in et out
+			IntSet inset = fgs.in.get(inst);
+			IntSet outset = fgs.out.get(inst);
+
+			for(int i = 0; i < regNb; i++) {
+				for(int j = i + 1; j < regNb; j++) {
+					// deux registres interferent, s'ils sont présents ensemble
+					if(inset.isMember(i) && inset.isMember(j)) {
+						graph.addNOEdge(int2Node[i], int2Node[j]);
+					}
+					if(outset.isMember(i) && outset.isMember(j)) {
+						graph.addNOEdge(int2Node[i], int2Node[j]);
+					}
+				}
+			}
+		}
+
     }
 
     public void affiche(String baseFileName){
