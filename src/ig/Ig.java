@@ -59,13 +59,13 @@ public class Ig {
 		for (NasmInst inst : nasm.sectionText){
 			if (inst.source instanceof NasmRegister){
 				NasmRegister r = (NasmRegister) inst.source;
-				if (r.color != Nasm.REG_UNK){
+				if (r.color != Nasm.REG_UNK && r.val >= 0 && r.val < regNb){
 					colour[r.val] = r.color;
 				}
 			}
 			if (inst.destination instanceof NasmRegister){
 				NasmRegister r = (NasmRegister) inst.destination;
-				if (r.color != Nasm.REG_UNK){
+				if (r.color != Nasm.REG_UNK && r.val >= 0 && r.val < regNb){
 					colour[r.val] = r.color;
 				}
 			}
@@ -86,7 +86,7 @@ public class Ig {
 			if (inst.source instanceof NasmRegister){
 				NasmRegister r = (NasmRegister) inst.source;
 				if (r.color == Nasm.REG_UNK){
-					if (cg.color[r.val] != Nasm.REG_UNK){
+					if (cg.color[r.val] != Nasm.REG_UNK ){
 						r.colorRegister(cg.color[r.val]);
 					}
 				}
