@@ -50,7 +50,33 @@ public class Ig {
 
     }
 
-    public void affiche(String baseFileName){
+	public int[] getPrecoloredTemporaries(){
+		int[] colour = new int[regNb];
+
+		for (int i = 0; i < regNb; i++){
+			colour[i] = Nasm.REG_UNK;
+		}
+		for (NasmInst inst : nasm.sectionText){
+			if (inst.source instanceof NasmRegister){
+				NasmRegister r = (NasmRegister) inst.source;
+				if (r.color != Nasm.REG_UNK){
+					colour[r.val] = r.color;
+				}
+			}
+			if (inst.destination instanceof NasmRegister){
+				NasmRegister r = (NasmRegister) inst.destination;
+				if (r.color != Nasm.REG_UNK){
+					colour[r.val] = r.color;
+				}
+			}
+		}
+		return colour;
+	}
+
+
+
+
+	public void affiche(String baseFileName){
 	String fileName;
 	PrintStream out = System.out;
 	
