@@ -73,34 +73,45 @@ public class Ig {
 		return colour;
 	}
 
-	public Void allocateRegisters (){
-		int [] preColoured = getPrecoloredTemporaries();
+	public void allocateRegisters() {
+		int[] preColoured = getPrecoloredTemporaries();
 
-		// 4 registres possibles eax ebx...
+		// 4 registres eax, ebx, ecx, edx
+		// donc 4 couleurs
 		int k = 4;
 
 		ColorGraph cg = new ColorGraph(graph, k, preColoured);
 		cg.color();
 
-		for (NasmInst inst : nasm.sectionText){
-			if (inst.source instanceof NasmRegister){
-				NasmRegister r = (NasmRegister) inst.source;
-				if (r.color == Nasm.REG_UNK){
-					if (cg.color[r.val] != Nasm.REG_UNK ){
-						r.colorRegister(cg.color[r.val]);
-					}
+		for (NasmInst inst : nasm.sectionText) {
+			colorOperand(inst.source, cg.color);
+			colorOperand(inst.destination, cg.color);
+		}
+	}
+
+	private void colorOperand(NasmOperand op, int[] colors) {
+		if (op == null) return;
+
+		// l'opérande est un registre
+		if (op instanceof NasmRegister) {
+			NasmRegister r = (NasmRegister) op;
+			if (r.color == Nasm.REG_UNK && r.val >= 0 && r.val < regNb) {
+				if (colors[r.val] != -1) {
+					r.colorRegister(colors[r.val]);
 				}
 			}
-			if (inst.destination instanceof NasmRegister){
-				NasmRegister r = (NasmRegister) inst.destination;
-				if (r.color == Nasm.REG_UNK){
-					if (cg.color[r.val] != Nasm.REG_UNK) {
-						r.colorRegister(cg.color[r.val]);
+		}
+
+		// cas adresse
+		if (op instanceof NasmAddress) {
+			for (NasmRegister r : ((NasmAddress) op).val.getRegisters()) {
+				if (r.color == Nasm.REG_UNK && r.val >= 0 && r.val < regNb) {
+					if (colors[r.val] != -1) {
+						r.colorRegister(colors[r.val]);
 					}
 				}
 			}
 		}
-		return null;
 	}
 
 	public void affiche(String baseFileName){
