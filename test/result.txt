@@ -409,7 +409,87 @@
 	varloc4.nasmout         CORRECT
 	varloc5.nasmout         CORRECT
 Évaluation de Execution du binaire :
-0/80 correct (  0.00%)
+80/80 correct (100.00%)
+	add1.exeout            CORRECT
+	add2.exeout            CORRECT
+	affect1.exeout         CORRECT
+	affect2.exeout         CORRECT
+	affect3.exeout         CORRECT
+	and1.exeout            CORRECT
+	and2.exeout            CORRECT
+	and3.exeout            CORRECT
+	and4.exeout            CORRECT
+	and5.exeout            CORRECT
+	appel-param1.exeout    CORRECT
+	appel-param2.exeout    CORRECT
+	appel-param3.exeout    CORRECT
+	appel-retour1.exeout   CORRECT
+	appel1.exeout          CORRECT
+	appel2.exeout          CORRECT
+	appel3.exeout          CORRECT
+	div1.exeout            CORRECT
+	div2.exeout            CORRECT
+	div3.exeout            CORRECT
+	div4.exeout            CORRECT
+	ecrire1.exeout         CORRECT
+	ecrire2.exeout         CORRECT
+	egal1.exeout           CORRECT
+	egal2.exeout           CORRECT
+	egal3.exeout           CORRECT
+	fibo.exeout            CORRECT
+	inf1.exeout            CORRECT
+	inf2.exeout            CORRECT
+	inf3.exeout            CORRECT
+	mult1.exeout           CORRECT
+	mult2.exeout           CORRECT
+	mult3.exeout           CORRECT
+	not1.exeout            CORRECT
+	not2.exeout            CORRECT
+	not3.exeout            CORRECT
+	or1.exeout             CORRECT
+	or2.exeout             CORRECT
+	or3.exeout             CORRECT
+	or4.exeout             CORRECT
+	or5.exeout             CORRECT
+	parenth1.exeout        CORRECT
+	parenth2.exeout        CORRECT
+	prio34-1.exeout        CORRECT
+	prio34-2.exeout        CORRECT
+	prio34-3.exeout        CORRECT
+	prio34-4.exeout        CORRECT
+	prio45-1.exeout        CORRECT
+	prio45-2.exeout        CORRECT
+	prio45-3.exeout        CORRECT
+	prio45-4.exeout        CORRECT
+	prio56-1.exeout        CORRECT
+	prio56-2.exeout        CORRECT
+	prio67-1.exeout        CORRECT
+	prio67-2.exeout        CORRECT
+	rec1.exeout            CORRECT
+	si1.exeout             CORRECT
+	si2.exeout             CORRECT
+	si3.exeout             CORRECT
+	si4.exeout             CORRECT
+	si5.exeout             CORRECT
+	sub1.exeout            CORRECT
+	sub2.exeout            CORRECT
+	sub3.exeout            CORRECT
+	tab1.exeout            CORRECT
+	tab2.exeout            CORRECT
+	tab3.exeout            CORRECT
+	tab4.exeout            CORRECT
+	tantque1.exeout        CORRECT
+	tantque2.exeout        CORRECT
+	tri.exeout             CORRECT
+	varglob1.exeout        CORRECT
+	varglob2.exeout        CORRECT
+	varglob3.exeout        CORRECT
+	varglob4.exeout        CORRECT
+	varloc1.exeout         CORRECT
+	varloc2.exeout         CORRECT
+	varloc3.exeout         CORRECT
+	varloc4.exeout         CORRECT
+	varloc5.exeout         CORRECT
 Évaluation de ERR_TS        :
 7/7 correct (100.00%)
 	double_dec1.l       CORRECT
@@ -469,163 +549,3 @@
 ------------------------------EVALUATION ERRORS------------------------------
 ERROR evaluateSa for input varloc5.l : 'ATTENTION : la variable locale ou le paramètre var1 masque une variable globale
 '
-
-ERROR evaluateExecutable for input add1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input add2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input affect1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input affect2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input affect3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input and1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input and2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input and3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input and4.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input and5.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input appel-param1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input appel-param2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input appel-param3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input appel-retour1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input appel1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input appel2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input appel3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input div1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input div2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input div3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input div4.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input ecrire1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input ecrire2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input egal1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input egal2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input egal3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input fibo.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input inf1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input inf2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input inf3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input mult1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input mult2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input mult3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input not1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input not2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input not3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input or1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input or2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input or3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input or4.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input or5.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input parenth1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input parenth2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input prio34-1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input prio34-2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input prio34-3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input prio34-4.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input prio45-1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input prio45-2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input prio45-3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input prio45-4.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input prio56-1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input prio56-2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input prio67-1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input prio67-2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input rec1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input si1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input si2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input si3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input si4.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input si5.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input sub1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input sub2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input sub3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input tab1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input tab2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input tab3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input tab4.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input tantque1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input tantque2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input tri.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input varglob1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input varglob2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input varglob3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input varglob4.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input varloc1.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input varloc2.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input varloc3.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input varloc4.l : 'b'/bin/sh: 1: nasm: not found\n''
-
-ERROR evaluateExecutable for input varloc5.l : 'b'/bin/sh: 1: nasm: not found\n''
